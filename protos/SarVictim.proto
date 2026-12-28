@@ -1,0 +1,152 @@
+#VRML_SIM R2027a utf8
+# Simple 3D Search-and-Rescue (SAR) victim figure (lying/injured posture, Z-up).
+# Includes recognitionColors for Webots Camera Recognition and high-visibility vest for CV.
+
+PROTO SarVictim [
+  field SFVec3f    translation  0 0 0
+  field SFRotation rotation     0 0 1 0
+  field SFString   name         "Victim"
+  field SFColor    vestColor    1 0.25 0.05
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    recognitionColors [
+      1 0.25 0.05
+    ]
+    children [
+      # Torso (high-visibility orange-red rescue vest)
+      Pose {
+        translation 0 0 0.14
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS vestColor
+              roughness 0.7
+              metalness 0
+              emissiveColor 0.15 0.03 0.0
+            }
+            geometry Box {
+              size 0.32 0.42 0.18
+            }
+          }
+        ]
+      }
+      # Head
+      Pose {
+        translation 0 0.32 0.15
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.85 0.70 0.58
+              roughness 0.8
+              metalness 0
+            }
+            geometry Sphere {
+              radius 0.11
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Left leg
+      Pose {
+        translation -0.09 -0.40 0.09
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.18 0.22 0.32
+              roughness 0.9
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.42
+              radius 0.07
+            }
+          }
+        ]
+      }
+      # Right leg
+      Pose {
+        translation 0.09 -0.40 0.09
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.18 0.22 0.32
+              roughness 0.9
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.42
+              radius 0.07
+            }
+          }
+        ]
+      }
+      # Left arm
+      Pose {
+        translation -0.24 0.04 0.09
+        rotation 0 1 0 0.25
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS vestColor
+              roughness 0.7
+              metalness 0
+            }
+            geometry Box {
+              size 0.10 0.34 0.10
+            }
+          }
+        ]
+      }
+      # Right arm
+      Pose {
+        translation 0.24 0.04 0.09
+        rotation 0 1 0 -0.25
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS vestColor
+              roughness 0.7
+              metalness 0
+            }
+            geometry Box {
+              size 0.10 0.34 0.10
+            }
+          }
+        ]
+      }
+      # High-visibility vertical marker beacon (aids detection from low hexapod sensors)
+      Pose {
+        translation 0 0 0.29
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 1 0.85 0.0
+              roughness 0.4
+              metalness 0
+              emissiveColor 0.25 0.20 0.0
+            }
+            geometry Cylinder {
+              height 0.12
+              radius 0.05
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Pose {
+      translation 0 -0.05 0.18
+      children [
+        Box {
+          size 0.56 1.05 0.36
+        }
+      ]
+    }
+  }
+}

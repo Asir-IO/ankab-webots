@@ -1,0 +1,1683 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "../protos/SarVictim.proto"
+
+WorldInfo {
+  title "Ankab Indoor Urban Search and Rescue (USAR)"
+  info [
+    "12m x 10m indoor collapsed-building USAR environment for the Ankab 18-DOF hexapod."
+    "Includes 4 rooms, central corridor, impassable debris, traversable low rubble, a warm-pipe false alarm, and 4 victims."
+    "Ankab carries 2D LiDAR, RGB camera, Depth camera, Thermal camera, 9-axis IMU, 6 foot contact switches, and SLAM Display."
+  ]
+  contactProperties [
+    ContactProperties {
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.348983 0.348983 0.869725 1.709924
+  position 0.000 -11.500 11.000
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 0 0 0
+  floorSize 12 10
+  floorAppearance Parquetry {
+    type "light strip"
+  }
+  wallThickness 0.15
+  wallHeight 1.2
+  wallAppearance PBRAppearance {
+    baseColor 0.78 0.76 0.72
+    roughness 0.85
+    metalness 0
+  }
+}
+# Visual start-zone floor pad (entry point, non-colliding)
+Pose {
+  translation -3.2 -3.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.15 0.65 0.30
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 1.4 1.4 0.004
+      }
+    }
+  ]
+}
+# ==================== INTERIOR WALLS ====================
+Solid {
+  translation -5.000 1.200 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 2.000 0.150 1.200
+      }
+    }
+  ]
+  name "Wall_North_West"
+  boundingObject Box {
+    size 2.000 0.150 1.200
+  }
+}
+Solid {
+  translation 0.000 1.200 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 4.000 0.150 1.200
+      }
+    }
+  ]
+  name "Wall_North_Mid"
+  boundingObject Box {
+    size 4.000 0.150 1.200
+  }
+}
+Solid {
+  translation 5.000 1.200 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 2.000 0.150 1.200
+      }
+    }
+  ]
+  name "Wall_North_East"
+  boundingObject Box {
+    size 2.000 0.150 1.200
+  }
+}
+Solid {
+  translation 0.000 3.100 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 0.150 3.800 1.200
+      }
+    }
+  ]
+  name "Wall_North_Divider"
+  boundingObject Box {
+    size 0.150 3.800 1.200
+  }
+}
+Solid {
+  translation -5.100 -1.200 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 1.800 0.150 1.200
+      }
+    }
+  ]
+  name "Wall_South_West"
+  boundingObject Box {
+    size 1.800 0.150 1.200
+  }
+}
+Solid {
+  translation 0.000 -1.200 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 4.400 0.150 1.200
+      }
+    }
+  ]
+  name "Wall_South_Mid"
+  boundingObject Box {
+    size 4.400 0.150 1.200
+  }
+}
+Solid {
+  translation 5.100 -1.200 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 1.800 0.150 1.200
+      }
+    }
+  ]
+  name "Wall_South_East"
+  boundingObject Box {
+    size 1.800 0.150 1.200
+  }
+}
+Solid {
+  translation -0.500 -3.100 0.600
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.80 0.78 0.74
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 0.150 3.800 1.200
+      }
+    }
+  ]
+  name "Wall_South_Divider"
+  boundingObject Box {
+    size 0.150 3.800 1.200
+  }
+}
+# ==================== IMPASSABLE OBSTACLES & FALSE-ALARM PIPE ====================
+Solid {
+  translation -1.000 0.350 0.250
+  rotation 0 0 1 0.1000
+  recognitionColors [
+    0.55 0.38 0.22
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.38 0.22
+        roughness 0.85
+        metalness 0.05
+      }
+      geometry Box {
+        size 0.600 0.500 0.500
+      }
+    }
+  ]
+  name "Obstacle_Hall_Crate"
+  boundingObject Box {
+    size 0.600 0.500 0.500
+  }
+}
+Solid {
+  translation 1.500 -0.350 0.300
+  recognitionColors [
+    0.45 0.45 0.48
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.45 0.45 0.48
+        roughness 0.65
+        metalness 0.25
+      }
+      geometry Cylinder {
+        height 0.600
+        radius 0.250
+      }
+    }
+  ]
+  name "Obstacle_Hall_Pillar"
+  boundingObject Cylinder {
+    height 0.600
+    radius 0.250
+  }
+}
+Solid {
+  translation -0.200 0.950 0.550
+  recognitionColors [
+    0.90 0.10 0.80
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.65 0.25 0.20
+        roughness 0.65
+        metalness 0.25
+      }
+      geometry Cylinder {
+        height 1.100
+        radius 0.080
+      }
+    }
+  ]
+  name "Hot_Pipe_FalseAlarm"
+  boundingObject Cylinder {
+    height 1.100
+    radius 0.080
+  }
+}
+Solid {
+  translation -2.500 3.300 0.220
+  rotation 0 0 1 0.2500
+  recognitionColors [
+    0.42 0.30 0.20
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.30 0.20
+        roughness 0.85
+        metalness 0.05
+      }
+      geometry Box {
+        size 1.200 0.600 0.440
+      }
+    }
+  ]
+  name "Obstacle_NW_Table"
+  boundingObject Box {
+    size 1.200 0.600 0.440
+  }
+}
+Solid {
+  translation -4.800 2.300 0.180
+  rotation 0 0 1 0.5000
+  recognitionColors [
+    0.52 0.52 0.50
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.52 0.52 0.50
+        roughness 0.85
+        metalness 0.05
+      }
+      geometry Box {
+        size 0.550 0.450 0.360
+      }
+    }
+  ]
+  name "Obstacle_NW_Rubble"
+  boundingObject Box {
+    size 0.550 0.450 0.360
+  }
+}
+Solid {
+  translation 2.200 2.900 0.150
+  rotation 0 0 1 -0.3500
+  recognitionColors [
+    0.50 0.48 0.45
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.50 0.48 0.45
+        roughness 0.85
+        metalness 0.05
+      }
+      geometry Box {
+        size 1.300 0.350 0.300
+      }
+    }
+  ]
+  name "Obstacle_NE_Beam"
+  boundingObject Box {
+    size 1.300 0.350 0.300
+  }
+}
+Solid {
+  translation 4.500 2.200 0.300
+  recognitionColors [
+    0.20 0.35 0.52
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.20 0.35 0.52
+        roughness 0.65
+        metalness 0.25
+      }
+      geometry Cylinder {
+        height 0.600
+        radius 0.250
+      }
+    }
+  ]
+  name "Obstacle_NE_Drum"
+  boundingObject Cylinder {
+    height 0.600
+    radius 0.250
+  }
+}
+Solid {
+  translation 1.500 -3.000 0.250
+  rotation 0 0 1 0.2000
+  recognitionColors [
+    0.55 0.38 0.22
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.38 0.22
+        roughness 0.85
+        metalness 0.05
+      }
+      geometry Box {
+        size 0.900 0.500 0.500
+      }
+    }
+  ]
+  name "Obstacle_SE_Crate"
+  boundingObject Box {
+    size 0.900 0.500 0.500
+  }
+}
+Solid {
+  translation 4.500 -2.500 0.180
+  rotation 0 0 1 -0.4000
+  recognitionColors [
+    0.52 0.52 0.50
+  ]
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.52 0.52 0.50
+        roughness 0.85
+        metalness 0.05
+      }
+      geometry Box {
+        size 0.600 0.500 0.360
+      }
+    }
+  ]
+  name "Obstacle_SE_Rubble"
+  boundingObject Box {
+    size 0.600 0.500 0.360
+  }
+}
+# ==================== TRAVERSABLE LOW RUBBLE PATCHES ====================
+Solid {
+  translation -2.600 0.050 0.010
+  rotation 0 0 1 0.2000
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.58 0.56 0.53
+        roughness 0.95
+        metalness 0
+      }
+      geometry Box {
+        size 0.850 0.650 0.020
+      }
+    }
+  ]
+  name "Rubble_Patch_Hall_1"
+  boundingObject Box {
+    size 0.850 0.650 0.020
+  }
+}
+Solid {
+  translation 3.100 0.100 0.011
+  rotation 0 0 1 -0.1500
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.58 0.56 0.53
+        roughness 0.95
+        metalness 0
+      }
+      geometry Box {
+        size 0.900 0.700 0.022
+      }
+    }
+  ]
+  name "Rubble_Patch_Hall_2"
+  boundingObject Box {
+    size 0.900 0.700 0.022
+  }
+}
+Solid {
+  translation -3.300 2.100 0.011
+  rotation 0 0 1 0.3500
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.58 0.56 0.53
+        roughness 0.95
+        metalness 0
+      }
+      geometry Box {
+        size 0.800 0.600 0.022
+      }
+    }
+  ]
+  name "Rubble_Patch_NW_1"
+  boundingObject Box {
+    size 0.800 0.600 0.022
+  }
+}
+Solid {
+  translation 3.200 3.800 0.010
+  rotation 0 0 1 -0.2500
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.58 0.56 0.53
+        roughness 0.95
+        metalness 0
+      }
+      geometry Box {
+        size 0.850 0.600 0.020
+      }
+    }
+  ]
+  name "Rubble_Patch_NE_1"
+  boundingObject Box {
+    size 0.850 0.600 0.020
+  }
+}
+Solid {
+  translation 2.800 -2.200 0.010
+  rotation 0 0 1 0.1000
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.58 0.56 0.53
+        roughness 0.95
+        metalness 0
+      }
+      geometry Box {
+        size 0.800 0.600 0.020
+      }
+    }
+  ]
+  name "Rubble_Patch_SE_1"
+  boundingObject Box {
+    size 0.800 0.600 0.020
+  }
+}
+# ==================== VICTIMS (4) ====================
+SarVictim {
+  translation -5.1 0.0 0.0
+  rotation 0 0 1 -1.5708
+  name "Victim_1"
+}
+SarVictim {
+  translation -4.6 4.1 0.0
+  rotation 0 0 1 -2.3562
+  name "Victim_2"
+}
+SarVictim {
+  translation 4.8 4.0 0.0
+  rotation 0 0 1 2.3562
+  name "Victim_3"
+}
+SarVictim {
+  translation 0.6 -4.1 0.0
+  rotation 0 0 1 0.7854
+  name "Victim_4"
+}
+# ==================== ANKAB 18-DOF HEXAPOD ROBOT ====================
+Robot {
+  translation -3.2 -3.5 0.142496
+  rotation 0 0 1 0
+  children [
+    DEF Body Pose {
+      rotation 0 0 1 -0.523595307179586
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.333333 0.666667 1
+            roughness 0.8
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.2
+            subdivision 6
+          }
+        }
+      ]
+    }
+    # ==================== ANKAB SENSOR SUITE (Table 6) ====================
+    DEF SensorHead Pose {
+      translation 0 0.12 0.035
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.18 0.20 0.24
+            roughness 0.5
+            metalness 0.5
+          }
+          geometry Box {
+            size 0.14 0.08 0.04
+          }
+        }
+        # 2D 360-deg LiDAR (SLAMTEC RPLIDAR A2: 12 m range, 360 samples)
+        Lidar {
+          translation 0 0 0.045
+          rotation 0 0 1 1.5708
+          name "lidar"
+          horizontalResolution 360
+          fieldOfView 6.2831853
+          verticalFieldOfView 0.05
+          numberOfLayers 1
+          near 0.12
+          minRange 0.15
+          maxRange 12.0
+          noise 0.015
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.10 0.10 0.12
+                roughness 0.4
+                metalness 0.6
+              }
+              geometry Cylinder {
+                height 0.036
+                radius 0.036
+              }
+            }
+          ]
+        }
+        # Front RGB Camera (victim visual detection + JPEG snapshots)
+        Camera {
+          translation -0.04 0.045 0.0
+          rotation 0 0 1 1.5708
+          name "rgb_camera"
+          fieldOfView 1.15
+          width 160
+          height 120
+          near 0.05
+          far 10.0
+          noise 0.01
+          recognition Recognition {
+            maxRange 6.0
+            maxObjects 12
+            occlusion 1
+          }
+        }
+        # Front Depth Camera (terrain roughness / foothold & slope estimation)
+        RangeFinder {
+          translation 0.0 0.045 0.0
+          rotation 0 0 1 1.5708
+          name "depth_camera"
+          fieldOfView 1.15
+          width 64
+          height 48
+          near 0.05
+          minRange 0.10
+          maxRange 5.0
+          noise 0.01
+        }
+        # Front Thermal Camera (FLIR Lepton LWIR 80x60)
+        Camera {
+          translation 0.04 0.045 0.0
+          rotation 0 0 1 1.5708
+          name "thermal_camera"
+          fieldOfView 1.0
+          width 80
+          height 60
+          near 0.05
+          far 6.0
+          recognition Recognition {
+            maxRange 5.5
+            maxObjects 12
+            occlusion 1
+          }
+        }
+      ]
+    }
+    # 9-Axis IMU (InertialUnit + Gyro + Accelerometer)
+    InertialUnit {
+      translation 0 0 0.02
+      name "imu"
+      noise 0.005
+    }
+    Gyro {
+      translation 0 0 0.02
+      name "gyro"
+    }
+    Accelerometer {
+      translation 0 0 0.02
+      name "accelerometer"
+    }
+    # Onboard SLAM & Mission Telemetry Display
+    Display {
+      name "slam_display"
+      width 240
+      height 200
+    }
+    DEF LeftEye Pose {
+      translation -0.05 0.18 0
+      rotation 1 0 0 -1.5707953071795862
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+          }
+          geometry Cylinder {
+            height 0.012
+            radius 0.01
+          }
+        }
+      ]
+    }
+    DEF RightEye Pose {
+      translation 0.05 0.18 0
+      rotation 1 0 0 -1.5707953071795862
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+          }
+          geometry Cylinder {
+            height 0.012
+            radius 0.01
+          }
+        }
+      ]
+    }
+    DEF Leg0MR Pose {
+      translation 0.2 0 0
+      children [
+        DEF JointBC Pose {
+          children [
+            Shape {
+              geometry Cylinder {
+                height 0.024
+                radius 0.015
+              }
+            }
+          ]
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position -0.06017711305568354
+            axis 0 0 1
+          }
+          device [
+            RotationalMotor {
+              name "M_MR_COXA"
+              maxTorque 9.9
+              maxVelocity 4.084
+            }
+            PositionSensor {
+              name "S_MR_COXA"
+            }
+          ]
+          endPoint Solid {
+            translation 0.04990949519352853 -0.003007039994291405 0
+            rotation 0 0 -0.9999999999999999 0.06017711305568023
+            children [
+              DEF SHAPE_COXA Shape {
+                appearance PBRAppearance {
+                  baseColor 0.666667 1 1
+                  roughness 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.1 0.02 0.02
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  position -0.29577423234526146
+                  axis 0 1 0
+                  anchor 0.05 0 0
+                }
+                device [
+                  RotationalMotor {
+                    name "M_MR_FEMUR"
+                    maxTorque 9.9
+                    maxVelocity 4.084
+                  }
+                  PositionSensor {
+                    name "S_MR_FEMUR"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.126526140430144 0 0.02331844400610492
+                  rotation 0 -1 0 0.29577423234526173
+                  children [
+                    DEF JointFT Pose {
+                      translation 0.09 3.44753e-13 -1.87713e-07
+                      rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                      children [
+                        Shape {
+                          geometry Cylinder {
+                            height 0.024
+                            radius 0.015
+                          }
+                        }
+                      ]
+                    }
+                    DEF SHAPE_FEMUR Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.666667 1 1
+                        roughness 1
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.16 0.02 0.02
+                      }
+                    }
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        position 1.627084035365287
+                        axis 0 1 0
+                        anchor 0.09 0 0
+                      }
+                      device [
+                        RotationalMotor {
+                          name "M_MR_TIBIA"
+                          maxTorque 9.9
+                          maxVelocity 4.084
+                        }
+                        PositionSensor {
+                          name "S_MR_TIBIA"
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08606194066524477 0 -0.06988913856012208
+                        rotation 0 1 0 1.627084035365287
+                        children [
+                          DEF SHAPE_TIBIA Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.666667 1 1
+                              roughness 1
+                              metalness 0
+                            }
+                            geometry Box {
+                              size 0.12 0.02 0.02
+                            }
+                          }
+                          TouchSensor {
+                            translation 0.06 0 0
+                            name "TC_MR"
+                            type "bumper"
+                            boundingObject Sphere {
+                              radius 0.014
+                            }
+                          }
+                        ]
+                        boundingObject USE SHAPE_TIBIA
+                        physics Physics {
+                          density -1
+                          mass 0.6
+                        }
+                      }
+                    }
+                  ]
+                  boundingObject USE SHAPE_FEMUR
+                  physics Physics {
+                    density -1
+                    mass 0.8
+                  }
+                }
+              }
+              DEF JointCF Pose {
+                translation 0.05 0 0
+                rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                children [
+                  Shape {
+                    geometry Cylinder {
+                      height 0.024
+                      radius 0.015
+                    }
+                  }
+                ]
+              }
+            ]
+            boundingObject USE SHAPE_COXA
+            physics Physics {
+              density -1
+              mass 0.8
+            }
+          }
+        }
+      ]
+    }
+    DEF Leg1FR Pose {
+      translation 0.1 0.1732 0
+      rotation 0 0 1 1.0472
+      children [
+        DEF JointBC Pose {
+          children [
+            Shape {
+              geometry Cylinder {
+                height 0.024
+                radius 0.015
+              }
+            }
+          ]
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position 0.0222033279661874
+            axis 0 0 1
+          }
+          device [
+            RotationalMotor {
+              name "M_FR_COXA"
+              maxTorque 9.9
+              maxVelocity 4.084
+            }
+            PositionSensor {
+              name "S_FR_COXA"
+            }
+          ]
+          endPoint Solid {
+            translation 0.04998767581199971 0.001110075184147763 0
+            rotation 0 0 1 0.022203327966178195
+            children [
+              DEF SHAPE_COXA Shape {
+                appearance PBRAppearance {
+                  baseColor 0.666667 1 1
+                  roughness 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.1 0.02 0.02
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  position -0.24437511506981333
+                  axis 0 1 0
+                  anchor 0.05 0 0
+                }
+                device [
+                  RotationalMotor {
+                    name "M_FR_FEMUR"
+                    maxTorque 9.9
+                    maxVelocity 4.084
+                  }
+                  PositionSensor {
+                    name "S_FR_FEMUR"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.12762309642757128 0 0.01935600426212729
+                  rotation 0 -0.9999999999999999 0 0.2443751150698131
+                  children [
+                    DEF JointFT Pose {
+                      translation 0.09 3.44753e-13 -1.87713e-07
+                      rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                      children [
+                        Shape {
+                          geometry Cylinder {
+                            height 0.024
+                            radius 0.015
+                          }
+                        }
+                      ]
+                    }
+                    DEF SHAPE_FEMUR Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.666667 1 1
+                        roughness 1
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.16 0.02 0.02
+                      }
+                    }
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        position 1.502628713568365
+                        axis 0 1 0
+                        anchor 0.09 0 0
+                      }
+                      device [
+                        RotationalMotor {
+                          name "M_FR_TIBIA"
+                          maxTorque 9.9
+                          maxVelocity 4.084
+                        }
+                        PositionSensor {
+                          name "S_FR_TIBIA"
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.0947680382176175 0 -0.0698374241474823
+                        rotation 0 1 0 1.502628713568365
+                        children [
+                          DEF SHAPE_TIBIA Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.666667 1 1
+                              roughness 1
+                              metalness 0
+                            }
+                            geometry Box {
+                              size 0.12 0.02 0.02
+                            }
+                          }
+                          TouchSensor {
+                            translation 0.06 0 0
+                            name "TC_FR"
+                            type "bumper"
+                            boundingObject Sphere {
+                              radius 0.014
+                            }
+                          }
+                        ]
+                        boundingObject USE SHAPE_TIBIA
+                        physics Physics {
+                          density -1
+                          mass 0.6
+                        }
+                      }
+                    }
+                  ]
+                  boundingObject USE SHAPE_FEMUR
+                  physics Physics {
+                    density -1
+                    mass 0.8
+                  }
+                }
+              }
+              DEF JointCF Pose {
+                translation 0.05 0 0
+                rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                children [
+                  Shape {
+                    geometry Cylinder {
+                      height 0.024
+                      radius 0.015
+                    }
+                  }
+                ]
+              }
+            ]
+            name "solid(1)"
+            boundingObject USE SHAPE_COXA
+            physics Physics {
+              density -1
+              mass 0.8
+            }
+          }
+        }
+      ]
+    }
+    DEF Leg2FL Pose {
+      translation -0.1 0.1732 0
+      rotation 0 0 1 2.0944
+      children [
+        DEF JointBC Pose {
+          children [
+            Shape {
+              geometry Cylinder {
+                height 0.024
+                radius 0.015
+              }
+            }
+          ]
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position 0.03630192279488818
+            axis 0 0 1
+          }
+          device [
+            RotationalMotor {
+              name "M_FL_COXA"
+              maxTorque 9.9
+              maxVelocity 4.084
+            }
+            PositionSensor {
+              name "S_FL_COXA"
+            }
+          ]
+          endPoint Solid {
+            translation 0.04996705787794961 0.001814697501442678 0
+            rotation 0 0 1 0.03630192279488542
+            children [
+              DEF SHAPE_COXA Shape {
+                appearance PBRAppearance {
+                  baseColor 0.666667 1 1
+                  roughness 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.1 0.02 0.02
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  position -0.314074882496929
+                  axis 0 1 0
+                  anchor 0.05 0 0
+                }
+                device [
+                  RotationalMotor {
+                    name "M_FL_FEMUR"
+                    maxTorque 9.9
+                    maxVelocity 4.084
+                  }
+                  PositionSensor {
+                    name "S_FL_FEMUR"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.1260866070918037 0 0.024714939232324252
+                  rotation 0 -1 0 0.314074882496929
+                  children [
+                    DEF JointFT Pose {
+                      translation 0.09 3.44753e-13 -1.87713e-07
+                      rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                      children [
+                        Shape {
+                          geometry Cylinder {
+                            height 0.024
+                            radius 0.015
+                          }
+                        }
+                      ]
+                    }
+                    DEF SHAPE_FEMUR Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.666667 1 1
+                        roughness 1
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.16 0.02 0.02
+                      }
+                    }
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        position 1.7763582939945406
+                        axis 0 1 0
+                        anchor 0.09 0 0
+                      }
+                      device [
+                        RotationalMotor {
+                          name "M_FL_TIBIA"
+                          maxTorque 9.9
+                          maxVelocity 4.084
+                        }
+                        PositionSensor {
+                          name "S_FL_TIBIA"
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.07571178704758871 0 -0.06852625023030627
+                        rotation 0 1 0 1.7763582939945406
+                        children [
+                          DEF SHAPE_TIBIA Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.666667 1 1
+                              roughness 1
+                              metalness 0
+                            }
+                            geometry Box {
+                              size 0.12 0.02 0.02
+                            }
+                          }
+                          TouchSensor {
+                            translation 0.06 0 0
+                            name "TC_FL"
+                            type "bumper"
+                            boundingObject Sphere {
+                              radius 0.014
+                            }
+                          }
+                        ]
+                        boundingObject USE SHAPE_TIBIA
+                        physics Physics {
+                          density -1
+                          mass 0.6
+                        }
+                      }
+                    }
+                  ]
+                  boundingObject USE SHAPE_FEMUR
+                  physics Physics {
+                    density -1
+                    mass 0.8
+                  }
+                }
+              }
+              DEF JointCF Pose {
+                translation 0.05 0 0
+                rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                children [
+                  Shape {
+                    geometry Cylinder {
+                      height 0.024
+                      radius 0.015
+                    }
+                  }
+                ]
+              }
+            ]
+            name "solid(2)"
+            boundingObject USE SHAPE_COXA
+            physics Physics {
+              density -1
+              mass 0.8
+            }
+          }
+        }
+      ]
+    }
+    DEF Leg3ML Pose {
+      translation -0.2 0 0
+      rotation 0 0 1 -3.1415853071795863
+      children [
+        DEF JointBC Pose {
+          children [
+            Shape {
+              geometry Cylinder {
+                height 0.024
+                radius 0.015
+              }
+            }
+          ]
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position -0.08208993102897293
+            axis 0 0 1
+          }
+          device [
+            RotationalMotor {
+              name "M_ML_COXA"
+              maxTorque 9.9
+              maxVelocity 4.084
+            }
+            PositionSensor {
+              name "S_ML_COXA"
+            }
+          ]
+          endPoint Solid {
+            translation 0.049831625665265084 -0.004099888237113206 0
+            rotation 0 0 -1 0.0820899310289745
+            children [
+              DEF SHAPE_COXA Shape {
+                appearance PBRAppearance {
+                  baseColor 0.666667 1 1
+                  roughness 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.1 0.02 0.02
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  position -0.24705806225802643
+                  axis 0 1 0
+                  anchor 0.05 0 0
+                }
+                device [
+                  RotationalMotor {
+                    name "M_ML_FEMUR"
+                    maxTorque 9.9
+                    maxVelocity 4.084
+                  }
+                  PositionSensor {
+                    name "S_ML_FEMUR"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.12757088597932925 0 0.01956419301637327
+                  rotation 0 -1 0 0.24705806225802612
+                  children [
+                    DEF JointFT Pose {
+                      translation 0.09 3.44753e-13 -1.87713e-07
+                      rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                      children [
+                        Shape {
+                          geometry Cylinder {
+                            height 0.024
+                            radius 0.015
+                          }
+                        }
+                      ]
+                    }
+                    DEF SHAPE_FEMUR Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.666667 1 1
+                        roughness 1
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.16 0.02 0.02
+                      }
+                    }
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        position 1.5714014549808526
+                        axis 0 1 0
+                        anchor 0.09 0 0
+                      }
+                      device [
+                        RotationalMotor {
+                          name "M_ML_TIBIA"
+                          maxTorque 9.9
+                          maxVelocity 4.084
+                        }
+                        PositionSensor {
+                          name "S_ML_TIBIA"
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08995764102956826 0 -0.06999998718369618
+                        rotation 0 1 0 1.5714014549808524
+                        children [
+                          DEF SHAPE_TIBIA Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.666667 1 1
+                              roughness 1
+                              metalness 0
+                            }
+                            geometry Box {
+                              size 0.12 0.02 0.02
+                            }
+                          }
+                          TouchSensor {
+                            translation 0.06 0 0
+                            name "TC_ML"
+                            type "bumper"
+                            boundingObject Sphere {
+                              radius 0.014
+                            }
+                          }
+                        ]
+                        boundingObject USE SHAPE_TIBIA
+                        physics Physics {
+                          density -1
+                          mass 0.6
+                        }
+                      }
+                    }
+                  ]
+                  boundingObject USE SHAPE_FEMUR
+                  physics Physics {
+                    density -1
+                    mass 0.8
+                  }
+                }
+              }
+              DEF JointCF Pose {
+                translation 0.05 0 0
+                rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                children [
+                  Shape {
+                    geometry Cylinder {
+                      height 0.024
+                      radius 0.015
+                    }
+                  }
+                ]
+              }
+            ]
+            name "solid(3)"
+            boundingObject USE SHAPE_COXA
+            physics Physics {
+              density -1
+              mass 0.8
+            }
+          }
+        }
+      ]
+    }
+    DEF Leg4HL Pose {
+      translation -0.1 -0.1732 0
+      rotation 0 0 -1 2.09439
+      children [
+        DEF JointBC Pose {
+          children [
+            Shape {
+              geometry Cylinder {
+                height 0.024
+                radius 0.015
+              }
+            }
+          ]
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position 0.027543797407836176
+            axis 0 0 1
+          }
+          device [
+            RotationalMotor {
+              name "M_HL_COXA"
+              maxTorque 9.9
+              maxVelocity 4.084
+            }
+            PositionSensor {
+              name "S_HL_COXA"
+            }
+          ]
+          endPoint Solid {
+            translation 0.049981034679674366 0.0013770157403413313 0
+            rotation 0 0 1 0.027543797407834855
+            children [
+              DEF SHAPE_COXA Shape {
+                appearance PBRAppearance {
+                  baseColor 0.666667 1 1
+                  roughness 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.1 0.02 0.02
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  position -0.267338660758893
+                  axis 0 1 0
+                  anchor 0.05 0 0
+                }
+                device [
+                  RotationalMotor {
+                    name "M_HL_FEMUR"
+                    maxTorque 9.9
+                    maxVelocity 4.084
+                  }
+                  PositionSensor {
+                    name "S_HL_FEMUR"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.12715818762451042 0 0.021133245905464768
+                  rotation 0 -1 0 0.26733866075889257
+                  children [
+                    DEF JointFT Pose {
+                      translation 0.09 3.44753e-13 -1.87713e-07
+                      rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                      children [
+                        Shape {
+                          geometry Cylinder {
+                            height 0.024
+                            radius 0.015
+                          }
+                        }
+                      ]
+                    }
+                    DEF SHAPE_FEMUR Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.666667 1 1
+                        roughness 1
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.16 0.02 0.02
+                      }
+                    }
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        position 1.4728461237004518
+                        axis 0 1 0
+                        anchor 0.09 0 0
+                      }
+                      device [
+                        RotationalMotor {
+                          name "M_HL_TIBIA"
+                          maxTorque 9.9
+                          maxVelocity 4.084
+                        }
+                        PositionSensor {
+                          name "S_HL_TIBIA"
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.09684555563179266 0 -0.06966446991179963
+                        rotation 0 1 0 1.472846123700452
+                        children [
+                          DEF SHAPE_TIBIA Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.666667 1 1
+                              roughness 1
+                              metalness 0
+                            }
+                            geometry Box {
+                              size 0.12 0.02 0.02
+                            }
+                          }
+                          TouchSensor {
+                            translation 0.06 0 0
+                            name "TC_HL"
+                            type "bumper"
+                            boundingObject Sphere {
+                              radius 0.014
+                            }
+                          }
+                        ]
+                        boundingObject USE SHAPE_TIBIA
+                        physics Physics {
+                          density -1
+                          mass 0.6
+                        }
+                      }
+                    }
+                  ]
+                  boundingObject USE SHAPE_FEMUR
+                  physics Physics {
+                    density -1
+                    mass 0.8
+                  }
+                }
+              }
+              DEF JointCF Pose {
+                translation 0.05 0 0
+                rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                children [
+                  Shape {
+                    geometry Cylinder {
+                      height 0.024
+                      radius 0.015
+                    }
+                  }
+                ]
+              }
+            ]
+            name "solid(4)"
+            boundingObject USE SHAPE_COXA
+            physics Physics {
+              density -1
+              mass 0.8
+            }
+          }
+        }
+      ]
+    }
+    DEF Leg5HR Pose {
+      translation 0.1 -0.1732 0
+      rotation 0 0 -1 1.0472
+      children [
+        DEF JointBC Pose {
+          children [
+            Shape {
+              geometry Cylinder {
+                height 0.024
+                radius 0.015
+              }
+            }
+          ]
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position 0.0353248232002732
+            axis 0 0 1
+          }
+          device [
+            RotationalMotor {
+              name "M_HR_COXA"
+              maxTorque 9.9
+              maxVelocity 4.084
+            }
+            PositionSensor {
+              name "S_HR_COXA"
+            }
+          ]
+          endPoint Solid {
+            translation 0.049968807165496544 0.001765873850947503 0
+            rotation 0 0 1 0.035324823200275156
+            children [
+              DEF SHAPE_COXA Shape {
+                appearance PBRAppearance {
+                  baseColor 0.666667 1 1
+                  roughness 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.1 0.02 0.02
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  position -0.23561239080759874
+                  axis 0 1 0
+                  anchor 0.05 0 0
+                }
+                device [
+                  RotationalMotor {
+                    name "M_HR_FEMUR"
+                    maxTorque 9.9
+                    maxVelocity 4.084
+                  }
+                  PositionSensor {
+                    name "S_HR_FEMUR"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.12778972544641898 0 0.018675080052592295
+                  rotation 0 -1 0 0.23561239080759808
+                  children [
+                    DEF JointFT Pose {
+                      translation 0.09 3.44753e-13 -1.87713e-07
+                      rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                      children [
+                        Shape {
+                          geometry Cylinder {
+                            height 0.024
+                            radius 0.015
+                          }
+                        }
+                      ]
+                    }
+                    DEF SHAPE_FEMUR Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.666667 1 1
+                        roughness 1
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.16 0.02 0.02
+                      }
+                    }
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        position 1.7309951975178914
+                        axis 0 1 0
+                        anchor 0.09 0 0
+                      }
+                      device [
+                        RotationalMotor {
+                          name "M_HR_TIBIA"
+                          maxTorque 9.9
+                          maxVelocity 4.084
+                        }
+                        PositionSensor {
+                          name "S_HR_TIBIA"
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.0788339826153748 0 -0.0691036906088687
+                        rotation 0 1 0 1.7309951975178914
+                        children [
+                          DEF SHAPE_TIBIA Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.666667 1 1
+                              roughness 1
+                              metalness 0
+                            }
+                            geometry Box {
+                              size 0.12 0.02 0.02
+                            }
+                          }
+                          TouchSensor {
+                            translation 0.06 0 0
+                            name "TC_HR"
+                            type "bumper"
+                            boundingObject Sphere {
+                              radius 0.014
+                            }
+                          }
+                        ]
+                        boundingObject USE SHAPE_TIBIA
+                        physics Physics {
+                          density -1
+                          mass 0.6
+                        }
+                      }
+                    }
+                  ]
+                  boundingObject USE SHAPE_FEMUR
+                  physics Physics {
+                    density -1
+                    mass 0.8
+                  }
+                }
+              }
+              DEF JointCF Pose {
+                translation 0.05 0 0
+                rotation 0.9999999999944944 2.3464099999870814e-06 -2.3464099999870814e-06 1.5708
+                children [
+                  Shape {
+                    geometry Cylinder {
+                      height 0.024
+                      radius 0.015
+                    }
+                  }
+                ]
+              }
+            ]
+            name "solid(5)"
+            boundingObject USE SHAPE_COXA
+            physics Physics {
+              density -1
+              mass 0.8
+            }
+          }
+        }
+      ]
+    }
+  ]
+  name "Ankab"
+  boundingObject USE Body
+  physics Physics {
+    density 500
+  }
+  controller "ankab"
+}
