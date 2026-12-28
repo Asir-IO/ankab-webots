@@ -179,23 +179,25 @@ class AnkabSARController(Robot):
         self.occ_map = OccupancyMap()
 
         # Systematic room-sweep waypoints covering the entire 12m x 10m building
+        # (all placed in wide-open space, well clear of walls, obstacles, and victim bounding boxes)
         self.start_pos = (-3.2, -3.5)
         self.search_waypoints = [
-            (-3.2, -0.3),  # Exit Start Bay into central corridor
-            (-4.2,  0.0),  # West corridor (spots Victim_1)
+            (-3.2, -0.2),  # Exit Start Bay into central corridor
+            (-3.7,  0.0),  # West corridor (spots Victim_1 at -5.0, 0.0)
             (-3.0,  0.3),  # Align with Room 1 (NW) doorway
-            (-3.4,  2.8),  # Enter Room 1 (NW)
-            (-4.0,  3.5),  # Sweep Room 1 NW corner (spots Victim_2)
+            (-3.3,  2.5),  # Enter Room 1 (NW)
+            (-3.5,  3.3),  # Sweep Room 1 (spots Victim_2 at -4.5, 4.0)
             (-3.0,  0.2),  # Return to corridor
-            ( 0.3, -0.3),  # Traverse central corridor past crate & pillar
-            ( 3.0,  0.3),  # Align with Room 2 (NE) doorway
-            ( 3.3,  2.6),  # Enter Room 2 (NE)
-            ( 3.8,  3.6),  # Sweep Room 2 NE corner (spots Victim_3)
+            ( 0.2, -0.3),  # Traverse central corridor past crate & pillar
+            ( 3.0,  0.2),  # Align with Room 2 (NE) doorway
+            ( 3.2,  2.5),  # Enter Room 2 (NE)
+            ( 3.5,  3.4),  # Sweep Room 2 (spots Victim_3 at 4.7, 3.9)
             ( 3.1,  0.0),  # Return to corridor
             ( 3.2, -2.5),  # Enter Room 3 (SE)
-            ( 2.0, -3.7),  # Sweep Room 3 SE toward SW corner (spots Victim_4)
+            ( 2.2, -3.7),  # Sweep Room 3 toward SW corner (spots Victim_4 at 0.7, -4.0)
         ]
         self.wp_idx = 0
+        self.wp_stall_count = 0
 
         self.state = "EXPLORE"
         self.path = []
@@ -509,17 +511,23 @@ class AnkabSARController(Robot):
                     self.last_plan_time = -10.0
                 else:
                     goal_xy = self.search_waypoints[self.wp_idx]
-                    if np.hypot(goal_xy[0] - x, goal_xy[1] - y) < 0.55:
+                    # Skip waypoint if already reached or right next to an already-rescued victim
+                    near_rescued = any(
+                        np.hypot(goal_xy[0] - v["x"], goal_xy[1] - v["y"]) < 1.35
+                        for v in self.rescued_victims
+                    )
+                    if np.hypot(goal_xy[0] - x, goal_xy[1] - y) < 0.70 or near_rescued:
                         self.wp_idx += 1
+                        self.wp_stall_count = 0
                         self.last_plan_time = -10.0
                         # Do a brief camera sweep at room interior waypoints
-                        if self.wp_idx in (2, 5, 10, 13):
+                        if not near_rescued and self.wp_idx in (2, 5, 10, 13):
                             self.scan_until = self.sim_time + 3.2
                             self.state = "ROOM_SCAN"
                     else:
                         if self.sim_time - self.last_plan_time > 1.5 or self.path_idx >= len(self.path):
                             self.last_plan_time = self.sim_time
-                            self._plan_to(x, y, goal_xy, inflation=0.48)
+                            self._plan_to(x, y, goal_xy, inflation=0.45)
                         v_fwd, v_right, omega = self._compute_steering(x, y, heading, lidar)
 
             elif self.state == "RETURN_HOME":
@@ -547,6 +555,15 @@ class AnkabSARController(Robot):
                     self.stuck_check_pos = (x, y)
                     self.stuck_check_time = self.sim_time
                     if moved < 0.08:
+                        if self.state == "EXPLORE":
+                            self.wp_stall_count += 1
+                            if self.wp_stall_count >= 2 and self.wp_idx < len(self.search_waypoints):
+                                print(
+                                    f"[t={self.sim_time:5.1f}s] Waypoint {self.wp_idx + 1} unreachable after "
+                                    f"{self.wp_stall_count} stalls -> skipping to next waypoint"
+                                )
+                                self.wp_idx += 1
+                                self.wp_stall_count = 0
                         self.unstick_turn_dir = self._pick_open_turn_dir(lidar)
                         self.unstick_until = self.sim_time + 1.4
                         self.state = "UNSTICK"

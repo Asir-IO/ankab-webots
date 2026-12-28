@@ -6,7 +6,7 @@ maximizedDockId: -1
 centralWidgetVisible: 1
 orthographicViewHeight: 1
 textFiles: -1
-globalOptionalRendering: LidarPointClouds::LightSensorRays::DistanceSensorRays::LidarRaysPaths
+globalOptionalRendering: LidarPointClouds::DistanceSensorRays
 consoles: Console:All:All
-renderingDevicePerspectives: Ankab:rgb_camera;1;1.5;0;0
-renderingDevicePerspectives: Ankab:slam_display;1;1;0;0
+renderingDevicePerspectives: Ankab:rgb_camera;1;1.5;0.810853;0.00159489
+renderingDevicePerspectives: Ankab:slam_display;1;0.970833;0;0
