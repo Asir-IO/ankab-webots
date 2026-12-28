@@ -65,10 +65,11 @@ class OccupancyMap:
             return
         for i in range(0, n, 2):
             d = float(ranges[i])
-            if not np.isfinite(d) or d < 0.25:
+            # Skip non-finite returns (too close < minRange or ray pitched over a 1.2m wall)
+            # so they never carve fake free space across walls!
+            if not np.isfinite(d) or d < 0.25 or d >= (max_range - 0.15):
                 continue
-            hit = d < (max_range - 0.15)
-            ray_len = min(d, max_range)
+            ray_len = d
             beam_rel = np.pi - (2.0 * np.pi * i / n)
             ang = heading + beam_rel
             r1, c1 = self.world_to_grid(x + ray_len * np.cos(ang), y + ray_len * np.sin(ang))
@@ -76,12 +77,11 @@ class OccupancyMap:
             if steps > 0:
                 rs = np.linspace(r0, r1, steps + 1, dtype=int)
                 cs = np.linspace(c0, c1, steps + 1, dtype=int)
-                end = steps if hit else steps + 1
-                for k in range(end):
+                for k in range(steps):
                     rk, ck = int(rs[k]), int(cs[k])
                     if self.in_bounds(rk, ck):
                         self.log_odds[rk, ck] = max(-3.5, self.log_odds[rk, ck] - 0.30)
-            if hit and self.in_bounds(r1, c1):
+            if self.in_bounds(r1, c1):
                 self.log_odds[r1, c1] = min(4.5, self.log_odds[r1, c1] + 0.85)
 
     def build_inflated_obstacles(self, inflation_radius=0.48):
@@ -255,8 +255,7 @@ class AnkabSARController(Robot):
         raw = self.lidar.getRangeImage()
         if not raw:
             return None
-        arr = np.asarray(raw, dtype=float)
-        return np.where(np.isfinite(arr), arr, self.lidar.getMaxRange())
+        return np.asarray(raw, dtype=float)
 
     # ------------------------------------------------------------------
     # Webots-native Camera Recognition Victim Detection
@@ -343,11 +342,12 @@ class AnkabSARController(Robot):
 
         # Reactive LiDAR safety bubble
         if lidar is not None and len(lidar) > 0:
-            n = len(lidar)
+            safe_lidar = np.where(np.isfinite(lidar), lidar, 12.0)
+            n = len(safe_lidar)
             mid = n // 2  # straight ahead
-            front = lidar[mid - n // 9 : mid + n // 9]            # +/- 40 deg
-            left = lidar[mid - n // 4 : mid - n // 12]            # +15 .. +90 deg
-            right = lidar[mid + n // 12 : mid + n // 4]           # -90 .. -15 deg
+            front = safe_lidar[mid - n // 9 : mid + n // 9]            # +/- 40 deg
+            left = safe_lidar[mid - n // 4 : mid - n // 12]            # +15 .. +90 deg
+            right = safe_lidar[mid + n // 12 : mid + n // 4]           # -90 .. -15 deg
 
             min_f = float(np.min(front)) if front.size else 10.0
             min_l = float(np.min(left)) if left.size else 10.0
@@ -372,10 +372,11 @@ class AnkabSARController(Robot):
     def _pick_open_turn_dir(self, lidar):
         if lidar is None or len(lidar) == 0:
             return 1.0
-        n = len(lidar)
+        safe_lidar = np.where(np.isfinite(lidar), lidar, 12.0)
+        n = len(safe_lidar)
         mid = n // 2
-        left_mean = float(np.mean(lidar[mid - n // 3 : mid]))
-        right_mean = float(np.mean(lidar[mid : mid + n // 3]))
+        left_mean = float(np.mean(safe_lidar[mid - n // 3 : mid]))
+        right_mean = float(np.mean(safe_lidar[mid : mid + n // 3]))
         return 1.0 if left_mean >= right_mean else -1.0
 
     # ------------------------------------------------------------------

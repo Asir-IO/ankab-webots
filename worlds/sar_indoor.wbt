@@ -7,27 +7,31 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/project
 EXTERNPROTO "../protos/SarVictim.proto"
 
 WorldInfo {
-  title "Ankab Indoor Search and Rescue"
   info [
     "Clean 12m x 10m indoor SAR environment for the Ankab hexapod robot."
     "Uses Webots-native LiDAR, RGB Camera Recognition, GPS, Compass, and Display."
   ]
+  title "Ankab Indoor Search and Rescue"
   contactProperties [
     ContactProperties {
-      coulombFriction [ 2.0 ]
+      coulombFriction [
+        2
+      ]
     }
   ]
 }
 Viewpoint {
-  orientation -0.348983 0.348983 0.869725 1.709924
-  position 0.000 -11.500 11.000
+  orientation -0.3039329062789595 0.3039329062789595 0.9029117215772815 1.67275
+  position -3.1999963536108034 -17.915236494390392 11.422682964308365
+  follow "Ankab:lidar"
+  followType "Pan and Tilt Shot"
+  followSmoothness 0.15
 }
 TexturedBackground {
 }
 TexturedBackgroundLight {
 }
 RectangleArena {
-  translation 0 0 0
   floorSize 12 10
   floorAppearance Parquetry {
     type "light strip"
@@ -40,13 +44,12 @@ RectangleArena {
     metalness 0
   }
 }
-# Visual start-zone floor pad (entry point, non-colliding)
 Pose {
   translation -3.2 -3.5 0.002
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.15 0.65 0.30
+        baseColor 0.15 0.65 0.3
         roughness 0.9
         metalness 0
       }
@@ -56,163 +59,161 @@ Pose {
     }
   ]
 }
-# ==================== INTERIOR WALLS ====================
 Solid {
-  translation -5.000 1.200 0.600
+  translation -5 1.2 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 2.000 0.150 1.200
+        size 2 0.15 1.2
       }
     }
   ]
   name "Wall_North_West"
   boundingObject Box {
-    size 2.000 0.150 1.200
+    size 2 0.15 1.2
   }
 }
 Solid {
-  translation 0.000 1.200 0.600
+  translation 0 1.2 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 4.000 0.150 1.200
+        size 4 0.15 1.2
       }
     }
   ]
   name "Wall_North_Mid"
   boundingObject Box {
-    size 4.000 0.150 1.200
+    size 4 0.15 1.2
   }
 }
 Solid {
-  translation 5.000 1.200 0.600
+  translation 5 1.2 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 2.000 0.150 1.200
+        size 2 0.15 1.2
       }
     }
   ]
   name "Wall_North_East"
   boundingObject Box {
-    size 2.000 0.150 1.200
+    size 2 0.15 1.2
   }
 }
 Solid {
-  translation 0.000 3.100 0.600
+  translation 0 3.1 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 0.150 3.800 1.200
+        size 0.15 3.8 1.2
       }
     }
   ]
   name "Wall_North_Divider"
   boundingObject Box {
-    size 0.150 3.800 1.200
+    size 0.15 3.8 1.2
   }
 }
 Solid {
-  translation -5.100 -1.200 0.600
+  translation -5.1 -1.2 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 1.800 0.150 1.200
+        size 1.8 0.15 1.2
       }
     }
   ]
   name "Wall_South_West"
   boundingObject Box {
-    size 1.800 0.150 1.200
+    size 1.8 0.15 1.2
   }
 }
 Solid {
-  translation 0.000 -1.200 0.600
+  translation 0 -1.2 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 4.400 0.150 1.200
+        size 4.4 0.15 1.2
       }
     }
   ]
   name "Wall_South_Mid"
   boundingObject Box {
-    size 4.400 0.150 1.200
+    size 4.4 0.15 1.2
   }
 }
 Solid {
-  translation 5.100 -1.200 0.600
+  translation 5.1 -1.2 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 1.800 0.150 1.200
+        size 1.8 0.15 1.2
       }
     }
   ]
   name "Wall_South_East"
   boundingObject Box {
-    size 1.800 0.150 1.200
+    size 1.8 0.15 1.2
   }
 }
 Solid {
-  translation -0.500 -3.100 0.600
+  translation -0.5 -3.1 0.6
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.80 0.78 0.74
+        baseColor 0.8 0.78 0.74
         roughness 0.88
         metalness 0
       }
       geometry Box {
-        size 0.150 3.800 1.200
+        size 0.15 3.8 1.2
       }
     }
   ]
   name "Wall_South_Divider"
   boundingObject Box {
-    size 0.150 3.800 1.200
+    size 0.15 3.8 1.2
   }
 }
-# ==================== OBSTACLES ====================
 Solid {
-  translation -1.000 0.400 0.250
-  rotation 0 0 1 0.1000
+  translation -1 0.4 0.25
+  rotation 0 0 1 0.1
   children [
     Shape {
       appearance PBRAppearance {
@@ -221,17 +222,17 @@ Solid {
         metalness 0.05
       }
       geometry Box {
-        size 0.550 0.450 0.500
+        size 0.55 0.45 0.5
       }
     }
   ]
   name "Obstacle_Hall_Crate"
   boundingObject Box {
-    size 0.550 0.450 0.500
+    size 0.55 0.45 0.5
   }
 }
 Solid {
-  translation 1.500 -0.400 0.300
+  translation 1.5 -0.4 0.3
   children [
     Shape {
       appearance PBRAppearance {
@@ -240,101 +241,101 @@ Solid {
         metalness 0.25
       }
       geometry Cylinder {
-        height 0.600
-        radius 0.220
+        height 0.6
+        radius 0.22
       }
     }
   ]
   name "Obstacle_Hall_Pillar"
   boundingObject Cylinder {
-    height 0.600
-    radius 0.220
+    height 0.6
+    radius 0.22
   }
 }
 Solid {
-  translation -2.200 3.400 0.220
-  rotation 0 0 1 0.2000
+  translation -2.2 3.4 0.22
+  rotation 0 0 1 0.2
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.42 0.30 0.20
+        baseColor 0.42 0.3 0.2
         roughness 0.85
         metalness 0.05
       }
       geometry Box {
-        size 1.100 0.550 0.440
+        size 1.1 0.55 0.44
       }
     }
   ]
   name "Obstacle_NW_Table"
   boundingObject Box {
-    size 1.100 0.550 0.440
+    size 1.1 0.55 0.44
   }
 }
 Solid {
-  translation -4.800 2.200 0.180
-  rotation 0 0 1 0.4000
+  translation -4.8 2.2 0.18
+  rotation 0 0 1 0.4
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.52 0.52 0.50
+        baseColor 0.52 0.52 0.5
         roughness 0.85
         metalness 0.05
       }
       geometry Box {
-        size 0.500 0.400 0.360
+        size 0.5 0.4 0.36
       }
     }
   ]
   name "Obstacle_NW_Rubble"
   boundingObject Box {
-    size 0.500 0.400 0.360
+    size 0.5 0.4 0.36
   }
 }
 Solid {
-  translation 2.000 2.900 0.150
-  rotation 0 0 1 -0.3000
+  translation 2 2.9 0.15
+  rotation 0 0 1 -0.3
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.50 0.48 0.45
+        baseColor 0.5 0.48 0.45
         roughness 0.85
         metalness 0.05
       }
       geometry Box {
-        size 1.150 0.350 0.300
+        size 1.15 0.35 0.3
       }
     }
   ]
   name "Obstacle_NE_Beam"
   boundingObject Box {
-    size 1.150 0.350 0.300
+    size 1.15 0.35 0.3
   }
 }
 Solid {
-  translation 4.600 2.200 0.300
+  translation 4.6 2.2 0.3
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.20 0.35 0.52
+        baseColor 0.2 0.35 0.52
         roughness 0.65
         metalness 0.25
       }
       geometry Cylinder {
-        height 0.600
-        radius 0.220
+        height 0.6
+        radius 0.22
       }
     }
   ]
   name "Obstacle_NE_Drum"
   boundingObject Cylinder {
-    height 0.600
-    radius 0.220
+    height 0.6
+    radius 0.22
   }
 }
 Solid {
-  translation 1.600 -2.900 0.250
-  rotation 0 0 1 0.1500
+  translation 1.6 -2.9 0.25
+  rotation 0 0 1 0.15
   children [
     Shape {
       appearance PBRAppearance {
@@ -343,60 +344,57 @@ Solid {
         metalness 0.05
       }
       geometry Box {
-        size 0.850 0.450 0.500
+        size 0.85 0.45 0.5
       }
     }
   ]
   name "Obstacle_SE_Crate"
   boundingObject Box {
-    size 0.850 0.450 0.500
+    size 0.85 0.45 0.5
   }
 }
 Solid {
-  translation 4.600 -2.400 0.180
-  rotation 0 0 1 -0.3500
+  translation 4.6 -2.4 0.18
+  rotation 0 0 1 -0.35
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.52 0.52 0.50
+        baseColor 0.52 0.52 0.5
         roughness 0.85
         metalness 0.05
       }
       geometry Box {
-        size 0.550 0.450 0.360
+        size 0.55 0.45 0.36
       }
     }
   ]
   name "Obstacle_SE_Rubble"
   boundingObject Box {
-    size 0.550 0.450 0.360
+    size 0.55 0.45 0.36
   }
 }
-# ==================== VICTIMS (4) ====================
 SarVictim {
-  translation -5.0 0.0 0.0
+  translation -5 0 0
   rotation 0 0 1 -1.5708
   name "Victim_1"
 }
 SarVictim {
-  translation -4.5 4.0 0.0
+  translation -4.5 4 0
   rotation 0 0 1 -2.3562
   name "Victim_2"
 }
 SarVictim {
-  translation 4.7 3.9 0.0
+  translation 4.7 3.9 0
   rotation 0 0 1 2.3562
   name "Victim_3"
 }
 SarVictim {
-  translation 0.7 -4.0 0.0
+  translation 0.7 -4 0
   rotation 0 0 1 0.7854
   name "Victim_4"
 }
-# ==================== ANKAB HEXAPOD ROBOT ====================
 Robot {
   translation -3.2 -3.5 0.142496
-  rotation 0 0 1 0
   children [
     DEF Body Pose {
       rotation 0 0 1 -0.523595307179586
@@ -415,13 +413,12 @@ Robot {
         }
       ]
     }
-    # ==================== WEBOTS-NATIVE SAR SENSORS ====================
     DEF SensorHead Pose {
       translation 0 0.12 0.055
       children [
         Shape {
           appearance PBRAppearance {
-            baseColor 0.18 0.20 0.24
+            baseColor 0.18 0.2 0.24
             roughness 0.5
             metalness 0.5
           }
@@ -429,22 +426,13 @@ Robot {
             size 0.12 0.08 0.04
           }
         }
-        # 2D 360-deg LiDAR for obstacle avoidance & occupancy mapping
         Lidar {
           translation 0 0 0.045
           rotation 0 0 1 1.5708
-          name "lidar"
-          horizontalResolution 180
-          fieldOfView 6.2831853
-          verticalFieldOfView 0.05
-          numberOfLayers 1
-          near 0.15
-          minRange 0.20
-          maxRange 12.0
           children [
             Shape {
               appearance PBRAppearance {
-                baseColor 0.10 0.10 0.12
+                baseColor 0.1 0.1 0.12
                 roughness 0.4
                 metalness 0.6
               }
@@ -454,33 +442,34 @@ Robot {
               }
             }
           ]
+          horizontalResolution 180
+          fieldOfView 6.2831853
+          verticalFieldOfView 0.05
+          numberOfLayers 1
+          near 0.15
+          minRange 0.2
+          maxRange 12
         }
-        # Wide-FOV Front RGB Camera with Webots-native Recognition for victim detection
         Camera {
-          translation 0.0 0.05 0.015
+          translation 0 0.05 0.015
           rotation 0 0 1 1.5708
           name "rgb_camera"
-          fieldOfView 1.50
+          fieldOfView 1.5
           width 160
           height 120
           near 0.05
-          far 10.0
+          far 10
           recognition Recognition {
-            maxRange 8.0
+            maxRange 8
             maxObjects 12
-            occlusion 1
           }
         }
       ]
     }
-    # Webots-native localization (zero drift)
     GPS {
-      name "gps"
     }
     Compass {
-      name "compass"
     }
-    # Live 2D map & rescue status HUD
     Display {
       name "slam_display"
       width 240
@@ -537,15 +526,15 @@ Robot {
           device [
             RotationalMotor {
               name "M_MR_COXA"
-              maxTorque 15.0
-              maxVelocity 6.0
+              maxVelocity 6
+              maxTorque 15
             }
             PositionSensor {
               name "S_MR_COXA"
             }
           ]
           endPoint Solid {
-            translation 0.04990949519352853 -0.003007039994291405 0
+            translation 0.04990949519352868 -0.003007039994291415 0
             rotation 0 0 -0.9999999999999999 0.06017711305568023
             children [
               DEF SHAPE_COXA Shape {
@@ -567,8 +556,8 @@ Robot {
                 device [
                   RotationalMotor {
                     name "M_MR_FEMUR"
-                    maxTorque 15.0
-                    maxVelocity 6.0
+                    maxVelocity 6
+                    maxTorque 15
                   }
                   PositionSensor {
                     name "S_MR_FEMUR"
@@ -609,8 +598,8 @@ Robot {
                       device [
                         RotationalMotor {
                           name "M_MR_TIBIA"
-                          maxTorque 15.0
-                          maxVelocity 6.0
+                          maxVelocity 6
+                          maxTorque 15
                         }
                         PositionSensor {
                           name "S_MR_TIBIA"
@@ -690,15 +679,15 @@ Robot {
           device [
             RotationalMotor {
               name "M_FR_COXA"
-              maxTorque 15.0
-              maxVelocity 6.0
+              maxVelocity 6
+              maxTorque 15
             }
             PositionSensor {
               name "S_FR_COXA"
             }
           ]
           endPoint Solid {
-            translation 0.04998767581199971 0.001110075184147763 0
+            translation 0.04998767581199976 0.0011100751841477637 0
             rotation 0 0 1 0.022203327966178195
             children [
               DEF SHAPE_COXA Shape {
@@ -720,15 +709,15 @@ Robot {
                 device [
                   RotationalMotor {
                     name "M_FR_FEMUR"
-                    maxTorque 15.0
-                    maxVelocity 6.0
+                    maxVelocity 6
+                    maxTorque 15
                   }
                   PositionSensor {
                     name "S_FR_FEMUR"
                   }
                 ]
                 endPoint Solid {
-                  translation 0.12762309642757128 0 0.01935600426212729
+                  translation 0.12762309642757147 0 0.01935600426212734
                   rotation 0 -0.9999999999999999 0 0.2443751150698131
                   children [
                     DEF JointFT Pose {
@@ -762,8 +751,8 @@ Robot {
                       device [
                         RotationalMotor {
                           name "M_FR_TIBIA"
-                          maxTorque 15.0
-                          maxVelocity 6.0
+                          maxVelocity 6
+                          maxTorque 15
                         }
                         PositionSensor {
                           name "S_FR_TIBIA"
@@ -844,8 +833,8 @@ Robot {
           device [
             RotationalMotor {
               name "M_FL_COXA"
-              maxTorque 15.0
-              maxVelocity 6.0
+              maxVelocity 6
+              maxTorque 15
             }
             PositionSensor {
               name "S_FL_COXA"
@@ -874,15 +863,15 @@ Robot {
                 device [
                   RotationalMotor {
                     name "M_FL_FEMUR"
-                    maxTorque 15.0
-                    maxVelocity 6.0
+                    maxVelocity 6
+                    maxTorque 15
                   }
                   PositionSensor {
                     name "S_FL_FEMUR"
                   }
                 ]
                 endPoint Solid {
-                  translation 0.1260866070918037 0 0.024714939232324252
+                  translation 0.1260866070918037 0 0.024714939232324228
                   rotation 0 -1 0 0.314074882496929
                   children [
                     DEF JointFT Pose {
@@ -916,8 +905,8 @@ Robot {
                       device [
                         RotationalMotor {
                           name "M_FL_TIBIA"
-                          maxTorque 15.0
-                          maxVelocity 6.0
+                          maxVelocity 6
+                          maxTorque 15
                         }
                         PositionSensor {
                           name "S_FL_TIBIA"
@@ -998,15 +987,15 @@ Robot {
           device [
             RotationalMotor {
               name "M_ML_COXA"
-              maxTorque 15.0
-              maxVelocity 6.0
+              maxVelocity 6
+              maxTorque 15
             }
             PositionSensor {
               name "S_ML_COXA"
             }
           ]
           endPoint Solid {
-            translation 0.049831625665265084 -0.004099888237113206 0
+            translation 0.04983162566526494 -0.0040998882371132 0
             rotation 0 0 -1 0.0820899310289745
             children [
               DEF SHAPE_COXA Shape {
@@ -1028,15 +1017,15 @@ Robot {
                 device [
                   RotationalMotor {
                     name "M_ML_FEMUR"
-                    maxTorque 15.0
-                    maxVelocity 6.0
+                    maxVelocity 6
+                    maxTorque 15
                   }
                   PositionSensor {
                     name "S_ML_FEMUR"
                   }
                 ]
                 endPoint Solid {
-                  translation 0.12757088597932925 0 0.01956419301637327
+                  translation 0.12757088597932925 0 0.019564193016373296
                   rotation 0 -1 0 0.24705806225802612
                   children [
                     DEF JointFT Pose {
@@ -1070,8 +1059,8 @@ Robot {
                       device [
                         RotationalMotor {
                           name "M_ML_TIBIA"
-                          maxTorque 15.0
-                          maxVelocity 6.0
+                          maxVelocity 6
+                          maxTorque 15
                         }
                         PositionSensor {
                           name "S_ML_TIBIA"
@@ -1152,8 +1141,8 @@ Robot {
           device [
             RotationalMotor {
               name "M_HL_COXA"
-              maxTorque 15.0
-              maxVelocity 6.0
+              maxVelocity 6
+              maxTorque 15
             }
             PositionSensor {
               name "S_HL_COXA"
@@ -1182,15 +1171,15 @@ Robot {
                 device [
                   RotationalMotor {
                     name "M_HL_FEMUR"
-                    maxTorque 15.0
-                    maxVelocity 6.0
+                    maxVelocity 6
+                    maxTorque 15
                   }
                   PositionSensor {
                     name "S_HL_FEMUR"
                   }
                 ]
                 endPoint Solid {
-                  translation 0.12715818762451042 0 0.021133245905464768
+                  translation 0.12715818762451045 0 0.021133245905464774
                   rotation 0 -1 0 0.26733866075889257
                   children [
                     DEF JointFT Pose {
@@ -1224,8 +1213,8 @@ Robot {
                       device [
                         RotationalMotor {
                           name "M_HL_TIBIA"
-                          maxTorque 15.0
-                          maxVelocity 6.0
+                          maxVelocity 6
+                          maxTorque 15
                         }
                         PositionSensor {
                           name "S_HL_TIBIA"
@@ -1306,15 +1295,15 @@ Robot {
           device [
             RotationalMotor {
               name "M_HR_COXA"
-              maxTorque 15.0
-              maxVelocity 6.0
+              maxVelocity 6
+              maxTorque 15
             }
             PositionSensor {
               name "S_HR_COXA"
             }
           ]
           endPoint Solid {
-            translation 0.049968807165496544 0.001765873850947503 0
+            translation 0.049968807165496544 0.0017658738509475046 0
             rotation 0 0 1 0.035324823200275156
             children [
               DEF SHAPE_COXA Shape {
@@ -1336,15 +1325,15 @@ Robot {
                 device [
                   RotationalMotor {
                     name "M_HR_FEMUR"
-                    maxTorque 15.0
-                    maxVelocity 6.0
+                    maxVelocity 6
+                    maxTorque 15
                   }
                   PositionSensor {
                     name "S_HR_FEMUR"
                   }
                 ]
                 endPoint Solid {
-                  translation 0.12778972544641898 0 0.018675080052592295
+                  translation 0.12778972544641934 0 0.018675080052592358
                   rotation 0 -1 0 0.23561239080759808
                   children [
                     DEF JointFT Pose {
@@ -1378,8 +1367,8 @@ Robot {
                       device [
                         RotationalMotor {
                           name "M_HR_TIBIA"
-                          maxTorque 15.0
-                          maxVelocity 6.0
+                          maxVelocity 6
+                          maxTorque 15
                         }
                         PositionSensor {
                           name "S_HR_TIBIA"
